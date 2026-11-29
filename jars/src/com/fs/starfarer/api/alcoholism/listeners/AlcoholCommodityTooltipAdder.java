@@ -29,9 +29,21 @@ public class AlcoholCommodityTooltipAdder implements CommodityTooltipModifier {
         if (alcohol == null) return;
 
         // the title screen codex has no player fleet
-        if (Global.CODEX_TOOLTIP_MODE) return;
+        if (!Global.CODEX_TOOLTIP_MODE) {
+            int units = TooltipHelper.getPredictedAmountRequiredForOneMonth(alcohol.getId());
+            info.addPara("Your current crew requires %s units per month.", 10f, Misc.getHighlightColor(), Misc.getWithDGS(units));
+        }
 
-        int units = TooltipHelper.getPredictedAmountRequiredForOneMonth(alcohol.getId());
-        info.addPara("Your current crew requires %s units per month.", 10f, Misc.getHighlightColor(), Misc.getWithDGS(units));
+        // vanilla wraps text at the width override but sizes headings to the full width
+        float textWidth = info.getTextWidthOverride() > 0f ? info.getTextWidthOverride() : width;
+        TooltipMakerAPI effects = info.beginSubTooltip(textWidth + 10f);
+        // a first heading drops its pad, the spacer keeps it
+        effects.addSpacer(0f);
+        alcohol.addEffectTooltip(effects, false);
+        info.endSubTooltip();
+
+        // sub tooltip text sits 5 px further in, the spacer puts vanilla's lines below back on the column
+        info.addCustom(effects, 0f).getPosition().setXAlignOffset(-5f);
+        info.addSpacer(0f).getPosition().setXAlignOffset(5f);
     }
 }
