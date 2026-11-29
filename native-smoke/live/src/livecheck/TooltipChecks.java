@@ -67,12 +67,12 @@ public final class TooltipChecks {
     }
 
     // same width and text width override as the vanilla commodity tooltip
-    private static String text(String commodityId) {
+    private static String text(String commodityId, boolean expanded) {
         CustomPanelAPI panel = Global.getSettings().createCustom(707f, 3000f, null);
         TooltipMakerAPI tt = panel.createUIElement(707f, 3000f, false);
         tt.setTextWidthOverride(550f);
         CargoStackAPI stack = Global.getFactory().createCargoStack(CargoAPI.CargoItemType.RESOURCES, commodityId, null);
-        ListenerUtil.addCommodityTooltipSectionAfterPrice(tt, 707f, false, stack);
+        ListenerUtil.addCommodityTooltipSectionAfterPrice(tt, 707f, expanded, stack);
         StringBuilder out = new StringBuilder();
         walk(tt, out);
         return out.toString();
@@ -91,23 +91,24 @@ public final class TooltipChecks {
         String id = AlcoholRepo.STOUT;
         Alcohol stout = Kit.drink(id);
 
-        String idle = text(stout.getCommodityId());
+        String idle = text(stout.getCommodityId(), false);
         c.expect(idle.contains(crewLine(id)), "tooltip idle shows '" + crewLine(id) + "'");
-        c.expect(idle.contains("Effect Information"), "tooltip idle shows the effect summary");
+        c.expect(idle.contains("minor negative side") && !idle.contains("Effect Information"), "tooltip idle shows the effect summary without its heading");
         c.expect(!idle.contains("Positive Effect"), "tooltip idle has no current effect section");
+        c.expect(text(stout.getCommodityId(), true).contains("Effect Information"), "tooltip idle expanded shows the effect summary heading");
 
         Kit.consume(id, 0.5f, 100f);
-        String drinking = text(stout.getCommodityId());
+        String drinking = text(stout.getCommodityId(), false);
         c.expect(drinking.contains(crewLine(id)), "tooltip drinking shows '" + crewLine(id) + "'");
         c.expect(drinking.contains("Positive Effect") && drinking.contains("Negative Effect"), "tooltip drinking shows the current effect sections");
-        c.expect(!drinking.contains("Effect Information"), "tooltip drinking has no effect summary");
+        c.expect(!drinking.contains("minor negative side"), "tooltip drinking has no effect summary");
 
-        String supplies = text(Commodities.SUPPLIES);
+        String supplies = text(Commodities.SUPPLIES, false);
         c.expect(!supplies.contains(CREW) && !supplies.contains("Effect"), "tooltip supplies unchanged");
 
         Global.CODEX_TOOLTIP_MODE = true;
         try {
-            String codex = text(stout.getCommodityId());
+            String codex = text(stout.getCommodityId(), false);
             c.expect(!codex.contains(CREW), "tooltip codex skips the crew line");
             c.expect(codex.contains("Positive Effect") && codex.contains("Withdrawal Effect"), "tooltip codex shows every effect section");
         } finally {

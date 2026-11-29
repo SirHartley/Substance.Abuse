@@ -138,6 +138,10 @@ public class Alcohol implements AlcoholAPI {
 
     @Override
     public void addEffectTooltip(TooltipMakerAPI tt, boolean forHullmod) {
+        addEffectTooltip(tt, forHullmod, true);
+    }
+
+    public void addEffectTooltip(TooltipMakerAPI tt, boolean forHullmod, boolean summaryHeading) {
         float opad = 10f;
         float spad = 3f;
 
@@ -149,7 +153,7 @@ public class Alcohol implements AlcoholAPI {
             addCurrentHullmodEffectSection(tt);
         } else {
             if(!status.isAddicted() && !status.isConsuming()){
-                tt.addSectionHeading("Effect Information", Alignment.MID, opad);
+                if (summaryHeading) tt.addSectionHeading("Effect Information", Alignment.MID, opad);
                 addShortEffectText(tt);
                 tt.addPara("Every alcohol also has a minor negative side.", Misc.getGrayColor(), spad);
             } else {

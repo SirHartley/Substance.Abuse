@@ -39,7 +39,7 @@ public class AlcoholCommodityTooltipAdder implements CommodityTooltipModifier {
         TooltipMakerAPI effects = info.beginSubTooltip(textWidth + 10f);
         // a first heading drops its pad, the spacer keeps it
         effects.addSpacer(0f);
-        alcohol.addEffectTooltip(effects, false);
+        alcohol.addEffectTooltip(effects, false, expanded);
         info.endSubTooltip();
 
         // sub tooltip text sits 5 px further in, the spacer puts vanilla's lines below back on the column
