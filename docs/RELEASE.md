@@ -12,7 +12,7 @@ A version appears in four places. `ReleaseBuild package` stamps the first two in
 
 | File | Field |
 |---|---|
-| `mod_info.json` | `version` (stamped in the ZIP only); `gameVersion` by hand for a game update |
+| `mod_info.json` | `version` (by hand with the changelog, also stamped in the ZIP); `gameVersion` by hand for a game update |
 | `alcohol.version` | `modVersion` (`major`, `minor`, `patch` letter) and the three URLs |
 | `Changelog` | newest version heading |
 | GitHub release | tag `<version>`, asset `Substance.Abuse<version>.zip` |
@@ -42,7 +42,7 @@ java jars/src/com/fs/starfarer/api/alcoholism/tools/ReleaseBuild.java package   
 java jars/src/com/fs/starfarer/api/alcoholism/tools/ReleaseBuild.java package 1.1.e    # release
 ```
 
-Output in `out/release/`: `Substance.Abuse<version>.zip`, `release-notes.md` (the newest changelog section in a `text` block), the stamped `alcohol.version` and `version.txt`.
+Output in `out/release/`: `Substance.Abuse<version>.zip` (no dash, matching the 1.1.e asset and its `directDownloadURL`; keep it), `release-notes.md` (the newest changelog section in a `text` block), the stamped `alcohol.version` and `version.txt`.
 
 - A preview packages the newest section even if `UNRELEASED` and accepts a stale jar with a warning.
 - A release needs the version to equal the newest section, that section without `UNRELEASED`, and a fresh jar.

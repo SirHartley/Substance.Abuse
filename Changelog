@@ -5,9 +5,35 @@ Industry Image - Commission, Anton Juntunen, https://www.artstation.com/antonjun
 Special thanks to: Avanitia, SilverLight
 ------------------OoooooO------------------
 
-1.1.f - UNRELEASED
+1.1.f
+
+General
+Adjusted - Updated for Starsector 0.98.5a
+Adjusted - Now requires PatchLib
+Adjusted - Minimum consumption per drink 1 -> 0.1 units per day
+Adjusted - Fleets now open one unit at a time, so partly drunk units no longer stay in cargo
+Fixed - Crash after saving when other mods read markets of former colonies (reported by DeCEll-1)
+
+Drink effects
+Adjusted - Phoenix Stout: Armor regeneration is limited to 200% of max armor per deployment (this is a nerf)
+Adjusted - Survival: Askonia Sunshine fuel use reduction 25% -> 15%
+Adjusted - Survival: Kings Favour crew loss reduction 20% -> 10%
+Fixed - Survival: Sweet Freedom now changes tariffs and black market bribes
+Fixed - Absynth's OP correction now puts weapons and wings stripped from bought ships into your cargo
+
+Blackouts
+Adjusted - Survival: Blackouts leave you in a system your flagship has the fuel to fly back from
+Adjusted - Survival: Blackouts cost a bar tab and some crew instead of giving supplies
+Adjusted - The first blackout now always gives a free recipe, also in Survival and with a single ship
 Fixed - Blackouts could leave the player in hidden systems deep in the abyss
-Fixed - Markets producing drinks in Light Industry demanded far more organics than vanilla, causing organics shortages and lower Light Industry output
+Removed - Blackouts wiping what nearby fleets knew about your transponder
+
+Markets
+Added - Drink tooltips show the monthly crew requirement and drink effects
+Adjusted - Survival: Reduced drink stock on markets to 35% (65% at own colonies)
+Adjusted - Survival: Recipes trade at 30% on open markets, full price on black markets
+Fixed - Drink production no longer makes Light Industry demand extra organics
+Removed - Fullerene Spool on Qaras (new games only, it was free raid loot)
 
 1.1.e
 

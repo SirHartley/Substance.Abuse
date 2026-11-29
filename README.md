@@ -4,7 +4,7 @@
 
 A [Starsector](https://fractalsoftworks.com/) mod that adds 10 alcoholic beverages to the sector. Keep your crew supplied and your whole fleet gets bonuses. Let the supply run dry and they go into withdrawal. Drink too much at once and you black out.
 
-**Game version:** 0.98a | **Mod version:** 1.1.e | **Forum thread:** [fractalsoftworks.com/forum/index.php?topic=24378](https://fractalsoftworks.com/forum/index.php?topic=24378)
+**Game version:** 0.98.5a | **Mod version:** 1.1.f | **Forum thread:** [fractalsoftworks.com/forum/index.php?topic=24378](https://fractalsoftworks.com/forum/index.php?topic=24378)
 
 ## Features
 
@@ -36,17 +36,25 @@ Hover over a drink in your cargo to see the exact numbers for your current addic
 ## How It Works
 
 1. Buy a drink and keep it in your cargo. Your fleet starts drinking automatically.
-2. Only the crew needed to keep your ships running (skeleton crew) drinks. Roughly 1 unit feeds 25 crew per month.
+2. Only the crew needed to keep your ships running (skeleton crew) drinks. Roughly 1 unit feeds 25 crew per month, and each drink takes at least 3 units a month.
 3. The effect grows stronger the longer you drink, and so does consumption (up to twice the base amount).
 4. Run out and your fleet goes into withdrawal. Use Hangover Cure to recover faster.
 5. Raise your intake too quickly and you black out. Your fleet stays behind, marked in your intel as a "Drunk Fleet". Fly back and rejoin it.
 
+## Survival Mode
+
+* Drinks are scarcer: markets stock 35% of the normal amount, your own colonies 65%
+* Sweet Freedom also changes Survival mode tariffs and black market bribes
+* Blackouts leave you in a system your flagship has the fuel to fly back from (at the nearest market when none is in range). Instead of free supplies, they cost a bar tab and a few deserters
+* Recipes and Recipe Books trade like blueprints: 30% of their value on open markets, full value on black markets
+* Askonia Sunshine lowers fuel use by up to 15% (25% in normal mode), Kings Favour crew losses by up to 10% (20%)
+
 ## Installation
 
-1. Install [LunaLib](https://fractalsoftworks.com/forum/index.php?topic=25658) (required).
+1. Install [LunaLib](https://fractalsoftworks.com/forum/index.php?topic=25658) and [PatchLib](https://github.com/Lukas22041/PatchLib/releases) (both required).
 2. Download the latest release from the [Releases page](https://github.com/SirHartley/Substance.Abuse/releases).
 3. Extract the zip into your `Starsector/mods` folder.
-4. Enable **Substance.Abuse** and **LunaLib** in the launcher.
+4. Enable **Substance.Abuse**, **LunaLib** and **PatchLib** in the launcher.
 
 Can be added to an existing save. Supports Nexerelin random sector mode (breweries are placed on the largest market of each faction). Version Checker is supported.
 
