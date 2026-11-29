@@ -29,6 +29,7 @@ Fixed - Blackouts could leave the player in hidden systems deep in the abyss
 Removed - Blackouts wiping what nearby fleets knew about your transponder
 
 Markets
+Added - Drink tooltips show the monthly crew requirement
 Adjusted - Survival: Reduced drink stock on markets to 35% (65% at own colonies)
 Adjusted - Survival: Recipes trade at 30% on open markets, full price on black markets
 Fixed - Drink production no longer makes Light Industry demand extra organics
