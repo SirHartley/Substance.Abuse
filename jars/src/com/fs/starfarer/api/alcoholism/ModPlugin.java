@@ -5,6 +5,7 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.alcoholism.config.PlayerSettings;
 import com.fs.starfarer.api.alcoholism.hullmods.campaignEffects.ExcessOPStripper;
 import com.fs.starfarer.api.alcoholism.industry.BreweryPlacer;
+import com.fs.starfarer.api.alcoholism.listeners.AlcoholCommodityTooltipAdder;
 import com.fs.starfarer.api.alcoholism.listeners.AlcoholConsumptionManager;
 import com.fs.starfarer.api.alcoholism.listeners.AlcoholStackReplacer;
 import com.fs.starfarer.api.alcoholism.listeners.ResourceConditionApplicator;
@@ -47,6 +48,7 @@ public class ModPlugin extends BaseModPlugin {
         Global.getSector().getPersistentData().remove(SettingsHandler.KEY);
         AddictionMemory.getInstanceOrRegister().refresh();
         AlcoholStackReplacer.register();
+        AlcoholCommodityTooltipAdder.register();
         AlcoholConsumptionManager.getInstanceOrRegister();
         ExcessOPStripper.register();
 

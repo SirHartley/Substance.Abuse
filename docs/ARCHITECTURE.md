@@ -20,6 +20,7 @@ The `mixology-update` line (2.0.a rework) differs; see [BRANCHES.md](BRANCHES.md
 | Effect hullmod missing, stuck or wrong on ships and modules | `AlcoholConsumptionManager.reapply / applyActiveAlcoholHullmods / applHullmodToFleet / unapplyHullmodFromFleet` (perma mods on variants); refit tab via `RefitUIOpenChecker -> RefitTabListener` |
 | Effect strength, effect and withdrawal numbers | `hullmods/alcoholEffectHullmods/<Drink>_HullmodEffect` on `hullmods/BaseAlcoholHullmodEffect`; scaling from `AddictionStatus.getAddictionValue()`; Survival values are `EXT_` constants in the same class, picked behind `Misc.isExtended()` for both the stat and the tooltip |
 | Drink tooltip, cargo prediction, "will last for" text | `memory/Alcohol.addEffectTooltip / addStatusTooltip`, `TooltipHelper` |
+| Drink commodity tooltip (trade, storage, market commodity info) | `listeners/AlcoholCommodityTooltipAdder.addSectionAfterPrice` (vanilla `CommodityTooltipModifier`, fired after the price) -> `TooltipHelper.getPredictedAmountRequiredForOneMonth` |
 | Codex pages for drinks and their hullmods | `Global.CODEX_TOOLTIP_MODE` branches in `Alcohol.addStatusTooltip / addEffectTooltip / addFullHullmodEffectSection` and `BaseAlcoholHullmodEffect.addPostDescriptionSection`; links in `ModPlugin.onAboutToLinkCodexEntries` |
 | Cargo shows commodity instead of item, or the reverse | `CargoUIOpenChecker -> CargoTabListener -> listeners/AlcoholStackReplacer`; `AlcoholRepo.convertID` |
 | Right-click consume toggle, item render | `itemPlugins/AlcoholItemPlugin` (`IntervalTracker` drives the glow) |
@@ -51,7 +52,7 @@ The `mixology-update` line (2.0.a rework) differs; see [BRANCHES.md](BRANCHES.md
 | `data/strings/descriptions.csv`, `data/strings/tips.json` | Descriptions and loading tips |
 | `data/config/version/version_files.csv` | Version Checker entry, see [RELEASE.md](RELEASE.md) |
 
-Load order in `ModPlugin.onGameLoad`: dev actions (dev mode only) -> `NewDayTracker` -> `CargoUIOpenChecker` -> `RefitUIOpenChecker` -> `PlayerSettings.install` -> remove `alcoholism_settings` from persistent data -> `AddictionMemory.refresh` -> `AlcoholStackReplacer` -> `AlcoholConsumptionManager` -> `ExcessOPStripper` -> `FactionAlcoholHandler.assignFactionAlcohols` -> `ResourceConditionApplicator` -> `BreweryPlacer.placeBreweries` -> recipe and recipe book item effects.
+Load order in `ModPlugin.onGameLoad`: dev actions (dev mode only) -> `NewDayTracker` -> `CargoUIOpenChecker` -> `RefitUIOpenChecker` -> `PlayerSettings.install` -> remove `alcoholism_settings` from persistent data -> `AddictionMemory.refresh` -> `AlcoholStackReplacer` -> `AlcoholCommodityTooltipAdder` -> `AlcoholConsumptionManager` -> `ExcessOPStripper` -> `FactionAlcoholHandler.assignFactionAlcohols` -> `ResourceConditionApplicator` -> `BreweryPlacer.placeBreweries` -> recipe and recipe book item effects.
 
 `onApplicationLoad` only installs the settings. `AlcoholRepo.ALCOHOL_MAP` is filled in its static initializer; other mods add to it from their own plugins (see [MOD_API.md](MOD_API.md)).
 
@@ -99,6 +100,7 @@ Use `rg --files jars/src` for the full inventory. The entries below are state an
 | `memory/SettingsHandler` | Save shell for old saves, scheduled for removal |
 | `listeners/AlcoholConsumptionManager` | Daily loop, effect hullmod application, run-out warnings, blackout trigger, Absynth refit tag |
 | `listeners/AlcoholStackReplacer` | Commodity and item stack conversion around the cargo tab |
+| `listeners/AlcoholCommodityTooltipAdder` | Monthly crew requirement line in the vanilla commodity tooltip, transient listener |
 | `listeners/ResourceConditionApplicator` | Adds `alcohol_resourceCondition` to markets on economy ticks and colonisation |
 | `scripts/BlackoutScript` | Blackout sequence: detaches the fleet, spawns the drunk fleet, intel, a random recipe on the first blackout in both modes (`ITEM_DROP_KEY`). Normal mode moves the player to a system with a distress jump point, avoiding pulsar, black hole, cut off, hidden (`THEME_HIDDEN`) and temporary systems when any other is left, and fills the flagship's cargo. Survival mode (`Misc.isExtended()`) hands the flagship its crew, fuel and a month of supplies from the fleet's own cargo, moves it to a system of the same list within its fuel range (`getFuelCostPerLightYear`), excluding the current one, and charges a bar tab and crew (`EXT_` constants). With no system in range it wakes next to the closest market of the same location, or `EXT_WAKE_UP_DISTANCE` away, and also costs reputation with that market's faction. Survival does not restore combat readiness |
 | `industry/Brewery`, `industry/BreweryPlacer` | Brewery industry and the one-time placement |
