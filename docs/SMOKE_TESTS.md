@@ -29,6 +29,7 @@ bash native-smoke/live/run.sh battle_withdrawal
 | `market` | `MarketChecks` | Drink supply and demand after an owner change, Light Industry inputs |
 | `codex` | `CodexChecks` | Codex links and tooltips, tooltip wording |
 | `survival` | `SurvivalChecks` | Drink floor and opened units, Survival stock, withdrawal, Sweet Freedom tariffs, Askonia Sunshine and Kings Favour values, recipe prices, Absynth stripping on bought ships, Qaras without a spool. Each step turns Survival mode on with `SectorAPI.setExtMode` and off again |
+| `tooltip` | `TooltipChecks` | Drink commodity tooltip lines (crew requirement, effect sections, Codex) through the vanilla listener call, then a trade screen with drinks in the player cargo, held open (`c.hold()`, verdict `HELD`) for `gamectl` hover captures. Run it alone or last |
 | `blackout` | `BlackoutChecks` | Destinations, starless systems, drunk fleet, quips, drinking history, the first blackout recipe, the Survival blackout. Run it last, it moves the player and splits the fleet |
 | `battle_drinking`, `battle_withdrawal` | `DrinkBattle`, `DrinkBattleDriver` | Fighter damage, Reapers Blood AI, Stout armor regen and its pool, each in a real battle |
 
@@ -37,6 +38,7 @@ bash native-smoke/live/run.sh battle_withdrawal
 - A check for a fix has to fail on the build before the fix. A check that passes there proves nothing.
 - Checks reach members added after the last release through `MethodHandles`, so the check mod still compiles against an older build and those checks fail there.
 - Read the `PROFILE` lines of every run and report any `PROFILE WARN`.
+- The runner closes any open dialog before each step; a step that works in one calls `c.keepDialog(true)`.
 - LunaLib declares LazyLib as a dependency, so every run loads both.
 
 ## Maintenance

@@ -31,6 +31,9 @@ public final class Groups {
                 case "survival":
                     all.addAll(SurvivalChecks.steps());
                     break;
+                case "tooltip":
+                    all.addAll(TooltipChecks.steps());
+                    break;
                 case "blackout":
                     all.addAll(BlackoutChecks.steps());
                     break;

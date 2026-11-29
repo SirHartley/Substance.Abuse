@@ -38,13 +38,13 @@ public class Runner implements EveryFrameScript {
 
     @Override
     public void advance(float amount) {
-        if (stopped) return;
+        if (stopped || ctx.held) return;
         if (++frames < 60) return;
 
         SectorAPI sector = Global.getSector();
         sector.getPlayerFleet().setNoEngaging(100f);
         InteractionDialogAPI dialog = sector.getCampaignUI().getCurrentInteractionDialog();
-        if (dialog != null && !ctx.reload) {
+        if (dialog != null && !ctx.reload && !ctx.keepDialog) {
             log.info("LIVE_CHECK note: closing dialog " + dialog.getPlugin());
             dialog.dismiss();
             return;
