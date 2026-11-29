@@ -1,6 +1,6 @@
 # Substance.Abuse
 
-Starsector mod (id `alcoholism`): ten drinks with fleet wide effects, addiction, withdrawal, blackouts and a Brewery industry. Released line 1.1.e for game 0.98a; `dev` targets 0.98.5a. LunaLib required; `dev` also requires PatchLib.
+Starsector mod (id `alcoholism`): ten drinks with fleet wide effects, addiction, withdrawal, blackouts and a Brewery industry. Released line 1.1.f for game 0.98.5a, LunaLib and PatchLib required.
 
 ## Required workflow
 
