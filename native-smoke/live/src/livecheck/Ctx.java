@@ -15,6 +15,8 @@ public final class Ctx {
     long waitStart = 0L;
     int waitFrames = 0;
     boolean reload = false;
+    boolean keepDialog = false;
+    boolean held = false;
     java.util.function.BooleanSupplier until = null;
     Runnable onFrame = null;
     String untilId = null;
@@ -47,6 +49,17 @@ public final class Ctx {
     public void shot(String name) {
         log.info("LIVE_CHECK shot " + name);
         waitFrames = 500;
+    }
+
+    // the runner closes any open dialog before a step, unless a check is working in one
+    public void keepDialog(boolean keep) {
+        keepDialog = keep;
+    }
+
+    // ends the steps here and leaves the game open for gamectl clicks and captures; run-live-checks.sh reports HELD
+    public void hold() {
+        held = true;
+        log.info("LIVE_CHECK hold");
     }
 
     public void frames(int frames) {
