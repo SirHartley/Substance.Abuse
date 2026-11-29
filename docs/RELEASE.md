@@ -12,7 +12,7 @@ A version appears in four places. `ReleaseBuild package` stamps the first two in
 
 | File | Field |
 |---|---|
-| `mod_info.json` | `version` (stamped in the ZIP only); `gameVersion` by hand for a game update |
+| `mod_info.json` | `version` (by hand with the changelog, also stamped in the ZIP); `gameVersion` by hand for a game update |
 | `alcohol.version` | `modVersion` (`major`, `minor`, `patch` letter) and the three URLs |
 | `Changelog` | newest version heading |
 | GitHub release | tag `<version>`, asset `Substance.Abuse<version>.zip` |
